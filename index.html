@@ -39,4 +39,625 @@
   }
   ::selection{background:var(--brand-soft-strong); color:var(--ink);}
   a{color:inherit;}
-  h1,h2,h3,h4{font-family:'Fraunces',serif; font-weight:600; margin:0; letter-spacing:-0.01em;
+  h1,h2,h3,h4{font-family:'Fraunces',serif; font-weight:600; margin:0; letter-spacing:-0.01em; color:var(--brand-dark);}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.13em;
+    text-transform:uppercase;
+    color:var(--brand-dark);
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow .gem{width:7px;height:7px;background:var(--brand);transform:rotate(45deg); flex-shrink:0;}
+
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .navrow{display:flex; align-items:center; gap:22px; overflow-x:auto; padding:14px 28px; max-width:1080px; margin:0 auto; scrollbar-width:none;}
+  .navrow::-webkit-scrollbar{display:none;}
+  .navrow a{font-size:13px; color:var(--ink-muted); text-decoration:none; white-space:nowrap; font-weight:500; transition:color .15s;}
+  .navrow a:hover{color:var(--brand-dark);}
+  .navlogo{font-family:'Fraunces',serif; font-weight:600; font-size:16px; color:var(--brand-dark); white-space:nowrap; margin-right:6px;}
+
+  .hero{padding:70px 0 54px; border-bottom:1px solid var(--line);}
+  .hero-tag{margin-bottom:20px;}
+  .hero h1{font-size:52px; line-height:1.08; max-width:800px; color:var(--ink);}
+  .hero p.lead{max-width:620px; color:var(--ink-muted); font-size:16.5px; margin-top:18px;}
+  .stat-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:34px;}
+  .stat{
+    background:var(--bg-soft); border:1px solid var(--line); border-radius:12px;
+    padding:13px 17px; min-width:150px;
+  }
+  .stat .k{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.07em;}
+  .stat .v{font-family:'Fraunces',serif; font-size:18px; margin-top:4px; color:var(--brand-dark);}
+
+  .objetivo{
+    background:var(--bg-soft); border:1px solid var(--line-strong); border-left:4px solid var(--brand);
+    border-radius:16px; padding:32px 36px;
+  }
+  .objetivo h2{font-size:22px; margin-bottom:16px; color:var(--ink);}
+  .objetivo p{font-size:15px; color:var(--ink-muted); margin:0 0 14px;}
+  .objetivo p:last-child{margin-bottom:0;}
+
+  section{padding:58px 0;}
+  section.alt{background:var(--bg-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .sec-head{margin-bottom:32px; max-width:720px;}
+  .sec-head h2{font-size:30px; margin-top:10px; color:var(--ink);}
+  .sec-head p{color:var(--ink-muted); margin-top:9px; font-size:15px;}
+
+  .manifesto{
+    background:var(--bg-soft);
+    border:1px solid var(--line); border-left:4px solid var(--brand); border-radius:16px; padding:40px;
+  }
+  .manifesto h2{font-size:26px; margin-bottom:16px; color:var(--ink);}
+  .manifesto p{color:var(--ink-muted); font-size:15px; margin:0 0 14px;}
+  .manifesto strong{color:var(--ink); font-weight:600;}
+  .manifesto .sign{margin-top:20px; font-family:'Fraunces',serif; font-style:italic; color:var(--brand-dark); font-size:14.5px;}
+
+  .principle{
+    display:grid; grid-template-columns:56px 1fr; gap:20px;
+    padding:24px 0; border-top:1px solid var(--line);
+  }
+  .principle:first-of-type{border-top:none;}
+  .p-num{
+    font-family:'Fraunces',serif; font-size:24px; color:var(--brand);
+    display:flex; align-items:flex-start; padding-top:2px;
+  }
+  .p-body .tag{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.05em;}
+  .p-body h3{font-size:18.5px; margin-top:6px; margin-bottom:9px; color:var(--ink);}
+  .p-body p{color:var(--ink-muted); font-size:14.5px; margin:0 0 9px;}
+  .example{border-radius:10px; padding:11px 14px; font-size:13.5px; margin-top:8px; border:1px solid var(--line);}
+  .example.bad{background:var(--rust-soft); border-color:rgba(166,67,46,0.25);}
+  .example.good{background:var(--brand-soft); border-color:rgba(50,200,216,0.3);}
+  .example b{display:block; font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; margin-bottom:4px; font-family:'IBM Plex Mono',monospace;}
+  .example.bad b{color:var(--rust);}
+  .example.good b{color:var(--brand-dark);}
+
+  .persona-hero{
+    background:var(--bg-soft); border:1px solid var(--line-strong); border-radius:18px; padding:30px; margin-bottom:24px;
+    position:relative;
+  }
+  .persona-hero .badge{
+    position:absolute; top:-12px; left:26px; background:var(--brand); color:#08343A;
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:600; letter-spacing:.05em;
+    padding:5px 12px; border-radius:20px; text-transform:uppercase;
+  }
+  .persona-hero h3{font-size:21px; margin:8px 0 12px; color:var(--ink);}
+  .persona-hero p{color:var(--ink-muted); font-size:14.5px;}
+  .kv-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:16px;}
+  .kv{background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px;}
+  .kv .k{font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.05em;}
+  .kv .v{font-size:13.5px; margin-top:4px; color:var(--ink);}
+
+  .variant-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .variant{background:#fff; border:1px solid var(--line-strong); border-radius:14px; padding:20px;}
+  .variant .vlabel{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--brand-dark); text-transform:uppercase; letter-spacing:.05em;}
+  .variant h4{font-size:17px; margin:8px 0 4px; color:var(--ink);}
+  .variant .sub{font-size:12px; color:var(--ink-faint); margin-bottom:11px;}
+  .variant p{font-size:13.5px; color:var(--ink-muted); margin:0 0 8px;}
+  .variant .arg{font-size:13px; margin-top:9px;}
+  .variant .arg b{color:var(--ink); font-weight:600;}
+
+  .dual{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+  .dual .col{background:#fff; border:1px solid var(--line-strong); border-radius:14px; padding:22px;}
+  .dual .col h4{font-size:14px; text-transform:uppercase; letter-spacing:.03em; margin-bottom:13px;}
+  .dual .col.do h4{color:var(--brand-dark);}
+  .dual .col.dont h4{color:var(--rust);}
+  .dual ul{margin:0; padding:0; list-style:none;}
+  .dual li{font-size:14px; color:var(--ink-muted); padding:9px 0; border-top:1px solid var(--line);}
+  .dual li:first-child{border-top:none;}
+
+  .att-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  .att-card{background:#fff; border:1px solid var(--line-strong); border-radius:14px; padding:19px;}
+  .att-card .ico{font-size:20px;}
+  .att-card h4{font-size:14.5px; margin:9px 0 6px; color:var(--ink);}
+  .att-card p{font-size:13px; color:var(--ink-muted); margin:0;}
+
+  .timeline{position:relative; padding-left:32px;}
+  .timeline::before{content:""; position:absolute; left:9px; top:6px; bottom:6px; width:1px; background:var(--line-strong);}
+  .tstep{position:relative; padding-bottom:24px;}
+  .tstep:last-child{padding-bottom:0;}
+  .tstep::before{
+    content:""; position:absolute; left:-32px; top:3px; width:9px; height:9px;
+    background:var(--brand); border-radius:50%; box-shadow:0 0 0 4px var(--bg);
+  }
+  .tstep h4{font-size:15.5px; margin-bottom:5px; color:var(--ink);}
+  .tstep p{font-size:13.5px; color:var(--ink-muted); margin:0;}
+
+  .msg-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+  .msg-card{background:#fff; border:1px solid var(--line-strong); border-radius:14px; padding:19px;}
+  .msg-card .mnum{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--brand-dark); letter-spacing:.05em;}
+  .msg-card h4{font-size:15px; margin:6px 0 9px; color:var(--ink);}
+  .msg-card p{font-size:13.5px; color:var(--ink-muted); margin:0; font-style:italic;}
+
+  .qual-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:11px;}
+  .qual{background:#fff; border:1px solid var(--line-strong); border-radius:12px; padding:15px 17px;}
+  .qual .qk{font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--brand-dark); text-transform:uppercase; letter-spacing:.05em;}
+  .qual p{font-size:13.5px; margin:6px 0 0; color:var(--ink);}
+
+  .obj{background:#fff; border-left:3px solid var(--rust); border-radius:0 12px 12px 0; padding:17px 21px; margin-bottom:13px; border-top:1px solid var(--line); border-right:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .obj .q{font-size:14px; color:var(--rust); font-weight:600; margin-bottom:7px;}
+  .obj .a{font-size:14px; color:var(--ink-muted);}
+  .obj .a b{color:var(--ink);}
+
+  .rfm-intro{background:#fff; border:1px solid var(--line-strong); border-radius:18px; padding:28px; margin-bottom:30px;}
+  .rfm-intro h3{font-size:18px; margin-bottom:11px; color:var(--ink);}
+  .rfm-intro p{font-size:14px; color:var(--ink-muted); margin:0 0 11px;}
+  .rfm-formula{
+    display:flex; gap:0; margin:18px 0; border-radius:12px; overflow:hidden; border:1px solid var(--line-strong);
+  }
+  .rfm-formula .f{flex:1; padding:15px; text-align:center; border-right:1px solid var(--line); background:var(--bg-soft);}
+  .rfm-formula .f:last-child{border-right:none;}
+  .rfm-formula .f .letter{font-family:'Fraunces',serif; font-size:24px; color:var(--brand-dark);}
+  .rfm-formula .f .word{font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-muted); margin-top:4px;}
+  .rfm-formula .f .desc{font-size:12px; color:var(--ink-faint); margin-top:5px;}
+
+  .why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:13px; margin-top:6px;}
+  .why-card{background:var(--bg-soft); border:1px solid var(--line); border-radius:10px; padding:15px;}
+  .why-card .n{font-family:'IBM Plex Mono',monospace; color:var(--brand-dark); font-size:10.5px;}
+  .why-card p{font-size:13px; color:var(--ink-muted); margin:6px 0 0;}
+
+  .gem-grid{display:grid; grid-template-columns:1fr; gap:16px; margin-top:8px;}
+  .gem{
+    background:#fff; border-radius:14px; padding:22px 24px; border:1px solid var(--line-strong);
+    border-left:4px solid var(--seg-color, var(--brand));
+  }
+  .gem-top{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+  .gem .seg-tag{
+    font-family:'IBM Plex Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:.05em;
+    color:var(--seg-color, var(--brand-dark));
+  }
+  .gem h4{font-size:18px; margin:6px 0 0; color:var(--ink);}
+  .gem .rfm-vals{display:flex; gap:7px; margin:12px 0 0; flex-wrap:wrap;}
+  .gem .rfm-vals span{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; background:var(--bg-soft);
+    padding:4px 9px; border-radius:6px; color:var(--ink-muted); border:1px solid var(--line);
+  }
+  .gem .block{margin-top:14px;}
+  .gem .block .lbl{font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-faint); margin-bottom:7px;}
+  .gem .msglist{margin:0; padding:0; list-style:none; display:grid; gap:8px;}
+  .gem .msglist li{
+    font-size:13.5px; font-style:italic; color:var(--ink); background:var(--bg-soft);
+    border-radius:8px; padding:10px 13px; line-height:1.5; border:1px solid var(--line);
+  }
+  .gem .act{font-size:13px; color:var(--ink-muted); margin-top:4px;}
+
+  .recompra-table{width:100%; border-collapse:collapse; margin-top:8px; background:#fff; border:1px solid var(--line-strong); border-radius:12px; overflow:hidden;}
+  .recompra-table th{
+    text-align:left; font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase;
+    letter-spacing:.04em; color:var(--ink-faint); padding:12px 14px; border-bottom:1px solid var(--line-strong); background:var(--bg-soft);
+  }
+  .recompra-table td{padding:13px 14px; border-bottom:1px solid var(--line); font-size:13px; color:var(--ink-muted); vertical-align:top;}
+  .recompra-table td.seg{color:var(--brand-dark); font-weight:600; font-size:13.5px;}
+  .recompra-table tr:last-child td{border-bottom:none;}
+
+  .funnel{display:grid; grid-template-columns:repeat(3,1fr); gap:13px;}
+  .fstage{background:#fff; border:1px solid var(--line); border-radius:12px; padding:17px; border-top:3px solid var(--stage-color,var(--brand));}
+  .fstage .dot{font-size:10.5px; font-family:'IBM Plex Mono',monospace; text-transform:uppercase; color:var(--stage-color,var(--brand-dark)); letter-spacing:.04em;}
+  .fstage h4{font-size:14.5px; margin:6px 0 7px; color:var(--ink);}
+  .fstage p{font-size:12.5px; color:var(--ink-muted); margin:0;}
+
+  footer{padding:44px 0 60px; border-top:1px solid var(--line); background:var(--bg-soft);}
+  footer .fbrand{font-family:'Fraunces',serif; font-size:17px; color:var(--brand-dark);}
+  footer p{color:var(--ink-faint); font-size:12.5px; margin-top:8px;}
+  footer a{color:var(--brand-dark); text-decoration:none;}
+
+  @media (max-width:860px){
+    .hero h1{font-size:36px;}
+    .variant-grid, .att-grid, .dual, .msg-grid, .qual-grid, .why-grid, .funnel{grid-template-columns:1fr;}
+    .kv-grid{grid-template-columns:1fr;}
+    .principle{grid-template-columns:36px 1fr;}
+    .recompra-table{display:block; overflow-x:auto;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navrow">
+    <span class="navlogo">Cirulli · Guia</span>
+    <a href="#objetivo">Objetivo</a>
+    <a href="#persona">Persona</a>
+    <a href="#atender">Como Atender</a>
+    <a href="#praticas">Do's &amp; Don'ts</a>
+    <a href="#roteiro">Roteiro</a>
+    <a href="#abordagens">Abordagens</a>
+    <a href="#conversa">Gerar Conversa</a>
+    <a href="#fechamento">Fechamento</a>
+    <a href="#followup">Follow-up</a>
+    <a href="#ganchos">Ganchos</a>
+    <a href="#qualificacao">Qualificação</a>
+    <a href="#objecoes">Objeções</a>
+    <a href="#rfm">Matriz RFM</a>
+    <a href="#recompra">Recompra</a>
+    <a href="#crm">CRM &amp; Funil</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-tag eyebrow"><span class="gem"></span>Guia Comercial · Uso Diário no Kommo</div>
+    <h1>Cirulli Atacado</h1>
+    <p class="lead">Manual de atendimento e conversão para quem fala com lojistas e revendedoras pelo WhatsApp, dentro do Kommo, do primeiro pedido de teste até a recompra automatizada por perfil de cliente.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="k">Segmento</div><div class="v">Prata 925 &amp; Semijoias · Atacado</div></div>
+      <div class="stat"><div class="k">Canal Principal</div><div class="v">WhatsApp via Kommo</div></div>
+      <div class="stat"><div class="k">Público</div><div class="v">Lojistas e Revendedoras · Brasil</div></div>
+      <div class="stat"><div class="k">Atualização</div><div class="v">Julho 2026</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="objetivo">
+  <div class="wrap">
+    <div class="objetivo">
+      <div class="eyebrow"><span class="gem"></span>Objetivo do documento</div>
+      <h2>Por que esse material existe</h2>
+      <p>Após analisar os dados do Kommo, identificamos que hoje já existem diversas automações e processos bons sendo feitos. O documento abaixo agrega outros processos e insights para somar ao que já vem sendo feito.</p>
+      <p>Após análise, identificamos que a função que ainda não está em uso é a de Público Personalizado no Kommo integrado ao e-commerce da Tray. Com essa automação, é possível receber os dados do cliente e trabalhar com a Matriz RFM, essencial para a cadência de mensagens personalizadas de acordo com a jornada de compra de cada cliente.</p>
+      <p>Com a análise RFM integrada ao e-commerce, sempre que o cliente atender aos critérios de classificação da mesma, sugerimos deixar alguns disparos automatizados, ou então selecionar campanhas específicas para cada perfil de cliente.</p>
+      <p>A partir daqui, seguem as demais melhorias que fazem parte desse guia.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="manifesto-wrap">
+  <div class="wrap">
+    <div class="manifesto">
+      <div class="eyebrow"><span class="gem"></span>Boas-vindas</div>
+      <h2>Tomada de Decisão</h2>
+      <p>Quem entra em contato pelo Kommo já decidiu alguma coisa importante: vai revender joias, ou já revende e está voltando pra repor. Isso muda o jeito de atender. Você não está vendendo uma peça pra alguém usar, está ajudando outra pessoa a tocar o negócio dela, e o que você diz nos primeiros minutos pesa na decisão de comprar aqui ou em outro fornecedor.</p>
+      <p>Tem gente que chega sem saber a diferença entre prata 925 e semijoia, e tem gente que já manda o pedido pronto porque conhece o catálogo de cor. As duas merecem a mesma atenção, só que de jeitos diferentes: uma precisa de explicação, a outra de agilidade e novidade.</p>
+      <p>Esse guia reúne o que funciona no atendimento consultivo do atacado, mais a Matriz RFM aplicada no Kommo, pra você parar de tratar uma cliente que já comprou seis vezes como se fosse a primeira conversa, e um plano de recompra por perfil, pra reativação não depender de alguém lembrar de mandar mensagem.</p>
+      <div class="sign">Bastelli Consultoria, para o time comercial da Cirulli</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="gem"></span>Fundamentos</div>
+      <h2>15 princípios do atendimento consultivo no atacado</h2>
+      <p>Vêm do varejo clássico, adaptados pra um detalhe que muda tudo: do outro lado da tela está alguém que compra pra revender, não pra usar.</p>
+    </div>
+
+    <div class="principle">
+      <div class="p-num">1</div>
+      <div class="p-body">
+        <div class="tag">Do varejo · não julgue pelo tamanho do primeiro pedido</div>
+        <h3>Trate cada pedido como o começo de uma relação</h3>
+        <p>Uma lojista que fecha um kit de R$399 hoje pode virar cliente recorrente daqui a três meses, ou não, dependendo de como ela foi tratada na primeira compra. Dê atenção igual pra quem está testando e pra quem já compra em volume. E use "você": no atacado de semijoias isso aproxima sem soar informal demais.</p>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="p-num">2</div>
+      <div class="p-body">
+        <div class="tag">Do varejo · cumprimente com atenção, use o nome</div>
+        <h3>Chame pelo nome e mostre que você leu o contexto</h3>
+        <p>Se ela veio de um anúncio de prata 925, comente sobre isso. Se é a segunda mensagem dela na semana, lembre.</p>
+        <div class="example bad"><b>Evite</b>"Olá, tudo bem? Em que posso ajudar?"</div>
+        <div class="example good"><b>Melhor</b>"Oi, Camila! Vi que você chegou pelo anúncio da Prata 925, já revende ou tá começando agora?"</div>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="p-num">3</div>
+      <div class="p-body">
+        <div class="tag">Do varejo · nunca deixe esperando</div>
+        <h3>Responda rápido: ela tem outra aba aberta</h3>
+        <p>Um lead de anúncio que espera mais de 10 minutos provavelmente já está falando com outro fornecedor de atacado. Use a resposta automática do Kommo só como ponte, nunca como substituto. E se for fora do horário (seg a sex, 8h às 17h), deixe isso claro logo de cara.</p>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="p-num">4</div>
+      <div class="p-body">
+        <div class="tag">Do varejo · vá além do pedido</div>
+        <h3>Se faltou o modelo, ofereça algo no lugar</h3>
+        <p>"Acabou" sem alternativa é fim de conversa.</p>
+        <div class="example good"><b>Melhor</b>"Esse trio esgotou rápido mesmo, separei duas opções com o mesmo giro que combinam com o mix que você já leva. Quer ver?"</div>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="p-num">5</div>
+      <div class="p-body">
+        <div class="tag">Do varejo · escute antes de empurrar produto</div>
+        <h3>Entenda o negócio dela antes de sugerir peça</h3>
+        <p>Pergunte onde ela vende (loja física, Instagram, marketplace), qual ticket médio pratica, se já revende ou tá começando agora. Sem isso você monta um catálogo genérico; com isso, monta um mix que faz sentido pro negócio específico dela.</p>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="p-num">6</div>
+      <div class="p-body">
+        <div class="tag">Do varejo · rapidez sem parecer que quer se livrar dela</div>
+        <h3>Mande foto e vídeo rápido, mas com calma na condução</h3>
+        <p>Quem revende precisa ver o brilho e o acabamento real antes de decidir, envie com qualidade. Tire dúvidas sobre material com agilidade, mas sem dar a impressão de que você só quer fechar e passar pro próximo contato.</p>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="p-num">7</div>
+      <div class="p-body">
+        <div class="tag">Do varejo · crie desejo com orientação, não com pressão</div>
+        <h3>Fale de margem, não só de preço</h3>
+        <p>"Quer que eu monte um mix pensando no que mais gira aqui?" já diz mais que "em que posso ajudar". Se ela estiver em dúvida entre prata 925 e semijoia, oriente com base no público que ela atende: isso é o que separa um atendente de um vendedor que entende de atacado.</p>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="p-num">8</div>
+      <div class="p-body">
+        <div class="tag">Do varejo · evite termos técnicos sem explicar</div>
+        <h3>Traduza o termo técnico em razão prática</h3>
+        <p>"Banho de ródio de 3 mícrons" não diz nada pra quem tá começando. "Acabamento que não escurece com o tempo, sua cliente final não te procura reclamando" diz tudo. Tenha paciência pra explicar a diferença entre prata 925, semijoia e aço inox quantas vezes precisar.</p>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="p-num">9</div>
+      <div class="p-body">
+        <div class="tag">Do varejo · sugestão, nunca ordem</div>
+        <h3>Peça, não mande</h3>
+        <div class="example bad"><b>Evite</b>"Você tem que mandar o comprovante do Pix agora."</div>
+        <div class="example good"><b>Melhor</b>"Pra eu já separar e garantir seu desconto no Pix, você me manda o comprovante quando puder? Assim coloco pra expedir hoje."</div>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="p-num">10</div>
+      <div class="p-body">
+        <div class="tag">Do varejo · peça ajuda quando a situação escala</div>
+        <h3>Chame a gerência quando precisar</h3>
+        <p>Se ela estiver irritada com atraso ou garantia, valide o que ela sente antes de tentar resolver. Se a conversa esquentar demais, avise que vai encaminhar pra gerência, e encaminhe de verdade, sem enrolar.</p>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="p-num">11</div>
+      <div class="p-body">
+        <div class="tag">Do varejo · evite negar sem oferecer saída</div>
+        <h3>Troque o "não temos" por uma alternativa</h3>
+        <div class="example bad"><b>Evite</b>"Não temos mais esse colar."</div>
+        <div class="example good"><b>Melhor</b>"Esse modelo esgotou, mas essa outra opção tem o mesmo giro e já chegou reposição, quer ver?"</div>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="p-num">12</div>
+      <div class="p-body">
+        <div class="tag">Do varejo · a verdade constrói a próxima compra</div>
+        <h3>Avise antes que ela perceba o problema</h3>
+        <p>Se houve erro na expedição, fale antes dela reclamar, e já chegue com uma solução. Lembre que o atraso dela pode virar cliente final irritada: isso pesa mais do que parece na decisão de continuar comprando com a Cirulli.</p>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="p-num">13</div>
+      <div class="p-body">
+        <div class="tag">Do varejo · reclamação é oportunidade, não incômodo</div>
+        <h3>Trate reclamação como prioridade máxima</h3>
+        <p>Uma reclamação mal resolvida é a receita pra perder a cliente pra outro fornecedor e ainda levar comentário negativo público. Escute de verdade, peça desculpa sem enrolar, resolva rápido e volte depois pra confirmar que ficou tudo certo.</p>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="p-num">14</div>
+      <div class="p-body">
+        <div class="tag">Do varejo · cuide da sua imagem</div>
+        <h3>Sua imagem digital também vende</h3>
+        <p>Foto de perfil profissional, escrita sem erro grosseiro, nada de CAIXA ALTA, emoji com moderação, e etiquetas do Kommo organizadas, pra nenhum lead se perder no meio do funil.</p>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="p-num">15</div>
+      <div class="p-body">
+        <div class="tag">Do varejo · manutenção diária do ambiente</div>
+        <h3>Um Kommo organizado é a base de tudo daqui pra frente</h3>
+        <p>Pipeline atualizado, tabela de mix e política de troca à mão. Isso não é só organização, é o que permite a segmentação RFM que você vai ver na próxima seção funcionar de verdade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="persona">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="gem"></span>1 · Persona</div>
+      <h2>Persona principal e variações</h2>
+      <p>É sempre a mesma pessoa, uma lojista ou revendedora de semijoias, só que em momentos diferentes da jornada. O que muda é a fase do negócio dela, e isso define o argumento certo e o mix que faz sentido oferecer.</p>
+    </div>
+
+    <div class="persona-hero">
+      <span class="badge">Persona Principal</span>
+      <h3>A lojista/revendedora de semijoias</h3>
+      <p>Mulher, entre 20 e 50 anos, que compra no atacado pra revender, em loja física, Instagram, catálogo no WhatsApp ou marketplace. Ela não busca uma peça pra si: busca giro e margem. O medo dela não é gostar ou não da peça, é investir em algo que fica parado no estoque.</p>
+      <div class="kv-grid">
+        <div class="kv"><div class="k">Motivação principal</div><div class="v">Montar ou repor estoque com peças que giram e dão margem</div></div>
+        <div class="kv"><div class="k">Maior medo</div><div class="v">Peça parada no estoque, ou que oxida e vira reclamação</div></div>
+        <div class="kv"><div class="k">Argumento que converte</div><div class="v">Giro comprovado + garantia + preço direto de fábrica</div></div>
+        <div class="kv"><div class="k">Sugestão de abertura</div><div class="v">Kit validado ou item "mais vendido" alinhado ao momento dela</div></div>
+      </div>
+    </div>
+
+    <div class="variant-grid">
+      <div class="variant">
+        <div class="vlabel">Variação A</div>
+        <h4>Quem está começando</h4>
+        <div class="sub">Primeiro pedido · testando o negócio</div>
+        <p>Não sabe ainda diferenciar prata 925, semijoia e aço inox. Ticket menor, medo de errar o investimento, precisa de acolhimento antes de qualquer venda.</p>
+        <div class="arg"><b>Argumento certo:</b> segurança + simplicidade + kit pronto pra começar</div>
+        <div class="arg"><b>Sugestão:</b> Kit Iniciante dentro do valor mínimo (R$399)</div>
+      </div>
+      <div class="variant">
+        <div class="vlabel">Variação B · a mais comum</div>
+        <h4>Quem já empreende</h4>
+        <div class="sub">Compra recorrente · loja ou Instagram ativo</div>
+        <p>Já conhece os termos técnicos e compra com regularidade. Quer novidade, coleções exclusivas e reposição rápida do que já vende bem pra ela.</p>
+        <div class="arg"><b>Argumento certo:</b> novidade + exclusividade de coleção + reposição do que já gira</div>
+        <div class="arg"><b>Sugestão:</b> peças novas + reposição dos itens que mais saem pra ela</div>
+      </div>
+      <div class="variant">
+        <div class="vlabel">Variação C</div>
+        <h4>Quem compra em escala</h4>
+        <div class="sub">Multi-canal · pedidos maiores</div>
+        <p>Vende em mais de um canal ao mesmo tempo: loja, marketplace, revenda pra terceiros. Interessada em personalizados e marca própria, atenta a frete e condição de pagamento.</p>
+        <div class="arg"><b>Argumento certo:</b> escala + personalizados + condições facilitadas</div>
+        <div class="arg"><b>Sugestão:</b> catálogo de personalizados + condição especial pra pedido grande</div>
+      </div>
+    </div>
+
+    <div class="dual" style="margin-top:24px;">
+      <div class="col do">
+        <h4>O que faz ela comprar</h4>
+        <ul>
+          <li>Ver os "Mais Vendidos": prova de que a peça tem giro real</li>
+          <li>Confiar na garantia (prata 925 que não escurece, semijoia com banho de qualidade)</li>
+          <li>Atendimento que entende de revenda, não só de peça</li>
+          <li>Frete grátis acima de R$799 e 5% de desconto no Pix</li>
+          <li>Acesso a coleções assinadas por influencers</li>
+          <li>Reposição rápida do que já vende com ela</li>
+        </ul>
+      </div>
+      <div class="col dont">
+        <h4>O que faz ela desistir</h4>
+        <ul>
+          <li>Medo de a peça não vender e ficar parada</li>
+          <li>Confusão entre prata 925, semijoia e aço inox sem ninguém explicar</li>
+          <li>Atendimento lento ou que não orienta sobre garantia</li>
+          <li>Sentir que o mix é o mesmo de qualquer concorrente</li>
+          <li>Ficar sem resposta depois de tirar uma dúvida</li>
+          <li>Não perceber diferença real de preço frente a outro fornecedor</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="atender">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="gem"></span>2 · Atendimento</div>
+      <h2>Como atender no WhatsApp via Kommo</h2>
+      <p>O tom e o ritmo mudam conforme o perfil de quem está do outro lado.</p>
+    </div>
+    <div class="att-grid">
+      <div class="att-card"><div class="ico">📱</div><h4>Tom de voz</h4><p>Consultivo, direto, sem parecer que só quer empurrar produto. Use o nome dela sempre.</p></div>
+      <div class="att-card"><div class="ico">⏱️</div><h4>Tempo de resposta</h4><p>Até 10 minutos em horário comercial (seg a sex, 8h às 17h). Fora disso, avise quando ela será atendida.</p></div>
+      <div class="att-card"><div class="ico">🌱</div><h4>Com quem está começando</h4><p>Explique os termos técnicos, mostre foto e vídeo reais, reforce a garantia antes mesmo de ela perguntar.</p></div>
+      <div class="att-card"><div class="ico">🎯</div><h4>Com quem já empreende</h4><p>Vá direto ao ponto, avise sobre coleção nova, sugira reposição dos itens que giram com ela.</p></div>
+      <div class="att-card"><div class="ico">📦</div><h4>Com quem compra em volume</h4><p>Fale de escala, personalizados e condição facilitada de frete e pagamento.</p></div>
+      <div class="att-card"><div class="ico">🔁</div><h4>A regra que vale sempre</h4><p>Cada mensagem deve qualificar, indicar o mix certo ou fechar. Se não fizer nenhuma das três coisas, ainda não é a mensagem certa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="praticas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="gem"></span>3 · Boas Práticas</div>
+      <h2>O que fazer e o que evitar</h2>
+      <p>Referência rápida pro dia a dia do atendimento.</p>
+    </div>
+    <div class="dual">
+      <div class="col do">
+        <h4>Faça sempre</h4>
+        <ul>
+          <li>Use o nome dela desde a primeira mensagem</li>
+          <li>Pergunte se está começando ou já revende antes de indicar peça</li>
+          <li>Mande foto e vídeo reais: brilho e acabamento pesam na decisão</li>
+          <li>Fale de giro e margem, não só de preço</li>
+          <li>Retome o contato em 24h, 3 dias e 7 dias sem resposta</li>
+          <li>Use prova social real ("essa peça é uma das mais vendidas do mês")</li>
+          <li>Termine sempre com uma pergunta ou próximo passo claro</li>
+          <li>Registre o lead e o perfil RFM dela no Kommo desde o primeiro contato</li>
+        </ul>
+      </div>
+      <div class="col dont">
+        <h4>Nunca faça</h4>
+        <ul>
+          <li>Sugerir mix no chute, sem entender o momento do negócio dela</li>
+          <li>Mandar texto longo sem foto ou vídeo da peça</li>
+          <li>Responder só "oi", "disponível", "sim" sem conduzir a conversa</li>
+          <li>Deixar sem resposta por mais de 1h em horário comercial</li>
+          <li>Usar o mesmo roteiro técnico pra quem começa e pra quem já empreende</li>
+          <li>Falar só de preço, esquecendo giro e garantia</li>
+          <li>Desistir no primeiro silêncio</li>
+          <li>Encerrar sem deixar combinado um próximo passo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roteiro">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="gem"></span>4 · Roteiro</div>
+      <h2>Roteiro de atendimento</h2>
+      <p>Do primeiro contato ao fechamento.</p>
+    </div>
+    <div class="timeline">
+      <div class="tstep"><h4>1. Boas-vindas rápidas (até 10 min)</h4><p>Nome, disponibilidade, entusiasmo real. Nada de "oi, posso ajudar?".</p></div>
+      <div class="tstep"><h4>2. Três ou quatro perguntas de qualificação</h4><p>Entenda o momento dela antes de mostrar catálogo. <em>(Ver seção 10)</em></p></div>
+      <div class="tstep"><h4>3. Identifique o perfil</h4><p>Começando, já empreende, ou compra em volume, e ajuste argumento e mix a partir disso.</p></div>
+      <div class="tstep"><h4>4. Apresente a Cirulli em poucas linhas</h4><p>Prata 925 e semijoias de fábrica, garantia, coleções exclusivas. Curto: depois mostre, não conte.</p></div>
+      <div class="tstep"><h4>5. Mostre peça real</h4><p>Foto e vídeo alinhados ao ticket dela. Pra quem ainda não confia no giro, priorize os "Mais Vendidos".</p></div>
+      <div class="tstep"><h4>6. Explique material e garantia</h4><p>Prata 925, semijoia, aço inox, e a política de troca, sem dar espaço pra dúvida.</p></div>
+      <div class="tstep"><h4>7. Sugira o mix</h4><p>"Baseado no que você me contou, esse mix aqui combina com seu ticket e com o que mais gira."</p></div>
+      <div class="tstep"><h4>8. Mostre pagamento e frete</h4><p>5% no Pix, até 4x sem juros no cartão, frete grátis acima de R$799.</p></div>
+      <div class="tstep"><h4>9. Peça a decisão</h4><p>"Posso já separar esse mix?" Termine sempre com uma pergunta que avança.</p></div>
+      <div class="tstep"><h4>10. Se não fechar, ative o follow-up</h4><p>Registre no Kommo e volte em 24h. Boa parte das vendas no atacado sai no segundo ou terceiro contato. <em>(Ver seção 8)</em></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="abordagens">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="gem"></span>5 · Primeiro Contato</div>
+      <h2>10 abordagens iniciais</h2>
+      <p>Mensagens de abertura pra copiar, adaptar e usar.</p>
+    </div>
+    <div class="msg-grid">
+      <div class="msg-card"><div class="mnum">01</div><p>"Oi, [nome]! Vi que você chegou até a Cirulli, a gente trabalha com prata 925 e semijoia de fábrica pra revenda. Você já revende ou tá pensando em começar?"</p></div>
+      <div class="msg-card"><div class="mnum">02</div><p>"Olá, [nome]! Aqui é [seu nome] da Cirulli. Trabalhamos com centenas de lojistas montando estoque que realmente vende. Qual seu ticket médio hoje?"</p></div>
+      <div class="msg-card"><div class="mnum">03</div><p>"Oi, [nome]! Nosso diferencial são os 'Mais Vendidos': peças com giro comprovado por quem já revende com a gente. Quer ver o que tá saindo mais?"</p></div>
+      <div class="msg-card"><div class="mnum">04</div><p>"Oi, [nome], tudo bem? Aqui é [nome] da Cirulli. Você já conhece a loja ou é sua primeira compra no atacado?"</p></div>
+      <div class="msg-card"><div class="mnum">05</div><p>"Oi, [nome]! Sabemos que montar estoque certo, sem gastar com peça parada, é o maior desafio de quem revende. Qual sua dificuldade hoje na hora de escolher o mix?"</p></div>
+      <div class="msg-card"><div class="mnum">06</div><p>"Olá, [nome]! Você foca mais em prata 925, semijoia, ou os dois? E qual o ticket médio que costuma trabalhar?"</p></div>
+      <div class="msg-card"><div class="mnum">07</div><p>"Oi, [nome]! Aqui você compra direto de fábrica, com garantia e frete grátis acima de R$799. Me conta o que procura que já separo pra você."</p></div>
+      <div class="msg-card"><div class="mnum">08</div><p>"Oi, [nome]! Aqui é [nome], da Cirulli, de Limeira/SP. Atendemos o Brasil todo por envio. Você já tem loja física ou vende só online?"</p></div>
+      <div class="msg-card"><div class="mnum">09</div><p>"Oi, [nome]! Olha esse trio que chegou agora [foto/vídeo]: um dos mais vendidos da semana. Combina com o que você já revende?"</p></div>
+      <div class="msg-card"><div class="mnum">10</div><p>"Oi, [nome]! Imagina montar sua vitrine com peças que giram rápido e ainda ter acesso a coleção exclusiva. Me conta o que você procura."</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="conversa">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="gem"></span>6 · Engajamento</div>
+      <h2>10 ideias para gerar conversa</h2>
+      <p>Mensagens que fazem a lojista se abrir e avançar na conversa.</p>
+    </div>
+    <div class="msg-grid">
+      <div class="msg-card"><div class="mnum">01</div><p>"Seu público é mais jovem, adulto, ou os dois? Pergunto porque quero te mostrar peça que realmente combina com sua cliente final."</p></div>
+      <div class="msg-card"><div class="mnum">02</div><p>"Olha esse colar [foto/vídeo]: um dos queridinhos do mês. Combina com sua vitrine?"</p></div>
+      <div class="msg-card"><div class="mnum">03</div><p>"Brinco trio tá em alta essa temporada. Temos uma linha que vende bastante, posso te mostrar?"</p></div>
+      <div class="msg-card"><div class="mnum">04</div><p>"Uma lojista aqui de [cidade], com perfil de venda parecido com o seu, levou esse mix semana passada e já repôs. Quer ver o que ela escolheu?"</p></div>
+      <div class="msg-card"><div class="mnum">05</div><p>"Já te aconteceu de comprar peça em outro lugar e ela oxidar rápido? É comum no atacado, por isso a garantia da Cirulli importa tanto quanto o preço."</p></div>
+      <div class="msg-card"><div class="mnum">06</div><p>"A gente tem coleções assinadas por influencers, como a Chosen e a Primeiro Amor. São peças que sua concorrente provavelmente não tem. O que acha?"</p></div>
+      <div class="msg-card"><div class="mnum">07</div><p>"Você prefere focar em prata 925 (ticket maior) ou semijoia (giro mais rápido)? Já separo um mix pensando na sua estratégia."</p></div>
+      <div class="msg-card"><div class="mnum">08</div><p>"Tem alguma
